@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+  <meta charset="UTF-8">
+
+  <title>IranAsseto</title>
+
+
+  <!-- =====================================================
+       Font Awesome
+  ===================================================== -->
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  >
+
+
+  <style>
+
+
+    /* =====================================================
+       Fonts
+    ===================================================== */
+
+    @font-face {
+
+      font-family: "V1";
+
+      src:
+        url("./fonts/Vazirmatn-Black.ttf")
+        format("truetype");
+
+    }
+
+
+    @font-face {
+
+      font-family: "V2";
+
+      src:
+        url("./fonts/Vazirmatn-Regular.ttf")
+        format("truetype");
+
+    }
+
+
+    @font-face {
+
+      font-family: "V3";
+
+      src:
+        url("./fonts/Vazirmatn-Light.ttf")
+        format("truetype");
+
+    }
+
+
+    @font-face {
+
+      font-family: "V4";
+
+      src:
+        url("./fonts/Vazirmatn-SemiBold.ttf")
+        format("truetype");
+
+    }
+
+
+
+    /* =====================================================
+       Body
+    ===================================================== */
+
+    html,
+    body {
+
+      margin: 0;
+
+      width: 100%;
+
+      height: 100%;
+
+      overflow: hidden;
+
+      background: #080808;
+
+      font-family: "V2", sans-serif;
+
+      user-select: none;
+
+      -webkit-user-select: none;
+
+      -webkit-user-drag: none;
+
+    }
+
+
+
+    /* =====================================================
+       Background
+    ===================================================== */
+
+    body::before {
+
+      content: "";
+
+      position: fixed;
+
+      inset: 0;
+
+      background-image:
+        url("files/.png");
+
+      background-size: cover;
+
+      background-position: center;
+
+      background-repeat: no-repeat;
+
+      opacity: 0.8;
+
+      animation:
+        backgroundFade 4s ease-in-out infinite;
+
+      z-index: 0;
+
+      pointer-events: none;
+
+    }
+
+
+    @keyframes backgroundFade {
+
+      0% {
+
+        opacity: 0.20;
+
+      }
+
+      50% {
+
+        opacity: 0.8;
+
+      }
+
+      100% {
+
+        opacity: 0.20;
+
+      }
+
+    }
+
+
+
+    /* =====================================================
+       Topbar
+    ===================================================== */
+
+    .topbar {
+
+      position: fixed;
+
+      top: 0;
+
+      left: 0;
+
+      right: 0;
+
+      height: 35px;
+
+      background: #080808;
+
+      border-bottom:
+        1px solid
+        rgba(255, 255, 255, 0.171);
+
+      z-index: 10;
+
+      -webkit-app-region: drag;
+
+    }
+
+
+
+    /* =====================================================
+       Brand
+    ===================================================== */
+
+    .brand {
+
+      position: absolute;
+
+      top: 0;
+
+      left: 12px;
+
+      height: 35px;
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 8px;
+
+      -webkit-app-region: drag;
+
+    }
+
+
+    .topbar-logo {
+
+      width: 22px;
+
+      height: 22px;
+
+      object-fit: contain;
+
+      display: block;
+
+      pointer-events: none;
+
+      user-select: none;
+
+    }
+
+
+    .brand-name {
+
+      font-family: "V2", sans-serif;
+
+      font-size: 11px;
+
+      color:
+        rgba(255, 255, 255, 0.85);
+
+      letter-spacing: -0.3px;
+
+      white-space: nowrap;
+
+      user-select: none;
+
+      pointer-events: none;
+
+    }
+
+
+    .brand-version {
+
+      font-family: "V3", sans-serif;
+
+      font-size: 9px;
+
+      color:
+        rgba(255, 255, 255, 0.35);
+
+      letter-spacing: 0.2px;
+
+      white-space: nowrap;
+
+      user-select: none;
+
+      pointer-events: none;
+
+      margin-left: -4px;
+
+      margin-top: 2px;
+
+    }
+
+
+
+    /* =====================================================
+       Window Controls
+    ===================================================== */
+
+    .window-controls {
+
+      position: absolute;
+
+      top: 0;
+
+      right: 3px;
+
+      height: 35px;
+
+      display: flex;
+
+      flex-direction: row;
+
+      gap: 0;
+
+      -webkit-app-region: no-drag;
+
+    }
+
+
+    .window-button {
+
+      width: 27px;
+
+      height: 35px;
+
+      padding: 0;
+
+      margin: 0;
+
+      border: none;
+
+      outline: none;
+
+      background: transparent;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      cursor: pointer;
+
+      position: relative;
+
+      -webkit-app-region: no-drag;
+
+    }
+
+
+    .window-button::before {
+
+      content: "";
+
+      position: absolute;
+
+      width: 35px;
+
+      height: 35px;
+
+      background: transparent;
+
+      transition:
+        background 0.15s ease;
+
+      z-index: 0;
+
+    }
+
+
+    .window-button:hover::before {
+
+      background:
+        rgba(255, 255, 255, 0.10);
+
+    }
+
+
+    .window-button.close:hover::before {
+
+      background: #ff0000;
+
+    }
+
+
+    .window-button img {
+
+      position: relative;
+
+      width: 12px;
+
+      height: 12px;
+
+      object-fit: contain;
+
+      display: block;
+
+      z-index: 1;
+
+      pointer-events: none;
+
+    }
+
+
+
+    /* =====================================================
+       Sidebar
+    ===================================================== */
+
+    .sidebar {
+
+      position: fixed;
+
+      top: 0;
+
+      right: 0;
+
+      width: 150px;
+
+      height: 100vh;
+
+      background: #080808;
+
+      border-left:
+        1px solid
+        rgba(255, 255, 255, 0.10);
+
+      z-index: 5;
+
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: center;
+
+      padding-top: 65px;
+
+      box-sizing: border-box;
+
+    }
+
+
+    .sidebar-buttons {
+
+      width: 100%;
+
+      margin-top: -9px;
+
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: center;
+
+      gap: 8px;
+
+    }
+
+
+    .sidebar-button {
+
+      width: 130px;
+
+      height: 35px;
+
+      border-radius: 10px;
+
+      background: none;
+
+      border: none;
+
+      color: rgb(119, 119, 119);
+
+      font-family: "V4", sans-serif;
+
+      font-size: 12px;
+
+      cursor: pointer;
+
+      display: flex;
+
+      flex-direction: row-reverse;
+
+      align-items: center;
+
+      justify-content: flex-start;
+
+      gap: 10px;
+
+      padding: 0 14px;
+
+      box-sizing: border-box;
+
+      transition:
+        background 0.15s ease,
+        color 0.15s ease;
+
+    }
+
+
+    .sidebar-button i {
+
+      width: 18px;
+
+      font-size: 13px;
+
+      text-align: center;
+
+      flex-shrink: 0;
+
+    }
+
+
+    .sidebar-button:hover {
+
+      background:
+        rgba(255, 255, 255, 0.07);
+
+      color: #ffffff;
+
+    }
+
+
+    .sidebar-button.active {
+
+      background: #ffffff;
+
+      color: #000000;
+
+    }
+
+
+    .sidebar-button.active:hover {
+
+      background: #ffffff;
+
+      color: #000000;
+
+    }
+
+
+
+    /* =====================================================
+       Sidebar Mask
+    ===================================================== */
+
+    .sidebar-mask {
+
+      position: absolute;
+
+      bottom: 0;
+
+      left: 0;
+
+      width: 170px;
+
+      height: 150px;
+
+      overflow: hidden;
+
+      pointer-events: none;
+
+    }
+
+
+    .sidebar-mask img {
+
+      width: 100%;
+
+      height: 100%;
+
+      opacity: 0.2;
+
+      object-fit: cover;
+
+      display: block;
+
+    }
+
+
+
+    /* =====================================================
+       Main Content
+    ===================================================== */
+
+    .main-content {
+
+      position: fixed;
+
+      top: 35px;
+
+      left: 0;
+
+      right: 150px;
+
+      bottom: 0;
+
+      z-index: 2;
+
+      box-sizing: border-box;
+
+      overflow: hidden;
+
+    }
+
+
+
+    /* =====================================================
+       Page Header
+    ===================================================== */
+
+    .page-header {
+
+      position: absolute;
+
+      top: 60px;
+
+      left: 20px;
+
+      right: 20px;
+
+      direction: rtl;
+
+      text-align: right;
+
+      z-index: 3;
+
+    }
+
+
+    .page-title {
+
+      font-family: "V1", sans-serif;
+
+      font-size: 25px;
+
+      color: #ffffff;
+
+      margin-top: -20px;
+
+    }
+
+
+    .page-description {
+
+      font-family: "V3", sans-serif;
+
+      font-size: 12px;
+
+      color:
+        rgba(255, 255, 255, 0.40);
+
+    }
+
+
+
+    /* =====================================================
+       Recommended Mods
+    ===================================================== */
+
+    .recommended-mods {
+
+      position: fixed;
+
+      top: 150px;
+
+      left: 20px;
+
+      right: 175px;
+
+      display: flex;
+
+      flex-direction: row;
+
+      gap: 14px;
+
+      z-index: 2;
+
+    }
+
+
+
+    /* =====================================================
+       Mod Card
+    ===================================================== */
+
+    .mod-card {
+
+      flex: 1;
+
+      height: 230px;
+
+      background:
+        rgba(10, 10, 10, 0.88);
+
+      border:
+        1px solid
+        rgba(255, 255, 255, 0.08);
+
+      border-radius: 12px;
+
+      overflow: hidden;
+
+      cursor: pointer;
+
+      transition:
+        border-color 0.2s ease,
+        background 0.2s ease;
+
+    }
+
+
+    .mod-card:hover {
+
+      border-color:
+        rgba(255, 255, 255, 0.16);
+
+    }
+
+
+
+    /* =====================================================
+       Mod Card Image
+    ===================================================== */
+
+    .mod-card-image {
+
+      width: 100%;
+
+      height: 105px;
+
+      overflow: hidden;
+
+      background: #111;
+
+    }
+
+
+    .mod-card-image img {
+
+      width: 100%;
+
+      height: 100%;
+
+      object-fit: cover;
+
+      display: block;
+
+      transition:
+        transform 0.3s ease;
+
+    }
+
+
+    .mod-card:hover
+    .mod-card-image img {
+
+      transform:
+        scale(1.04);
+
+    }
+
+
+
+    /* =====================================================
+       Mod Card Content
+    ===================================================== */
+
+    .mod-card-content {
+
+      padding:
+        10px 12px;
+        
+
+      direction: rtl;
+
+      text-align: right;
+
+    }
+
+
+
+    /* =====================================================
+       Mod Title
+    ===================================================== */
+
+    .mod-card-title {
+
+      color: #ffffff;
+
+      font-family:
+        "V2",
+        sans-serif;
+
+      font-size: 13px;
+
+      font-weight: 600;
+
+      white-space: nowrap;
+
+      overflow: hidden;
+
+      text-overflow: ellipsis;
+
+    }
+
+
+
+    /* =====================================================
+       Mod Subtitle
+    ===================================================== */
+
+    .mod-card-subtitle {
+
+      margin:
+        5px 0 0;
+
+      color:
+        rgba(255, 255, 255, 0.45);
+
+      font-family:
+        "V3",
+        sans-serif;
+
+      font-size: 10px;
+
+      line-height: 1.6;
+      margin-top: -10px;
+      white-space: nowrap;
+
+      overflow: hidden;
+
+      text-overflow: ellipsis;
+
+    }
+
+
+
+    /* =====================================================
+       Download Button
+    ===================================================== */
+
+    .mod-download {
+
+      margin-top: 8px;
+
+      width: 100%;
+
+      height: 30px;
+
+      box-sizing: border-box;
+
+      border:
+        1px solid
+        rgba(255, 255, 255, 0.10);
+
+      border-radius: 7px;
+
+      background: #ffffff;
+
+      color: rgb(2, 2, 2);
+
+      font-family:
+        "V1",
+        sans-serif;
+
+      font-size: 12px;
+
+      cursor: pointer;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      gap: 6px;
+
+      outline: none;
+
+      transition:
+        background 0.15s ease,
+        color 0.15s ease,
+        border-color 0.15s ease;
+
+    }
+
+
+    .mod-download i {
+
+      font-size: 10px;
+
+    }
+
+
+    .mod-download:hover {
+
+      background: #c5c5c5;
+
+      color: #080808;
+
+      border-color: #c5c5c5;
+
+    }
+
+
+    .mod-download.installed {
+
+      background: #1b1b1b;
+
+      color: #777777;
+
+      border-color: #292929;
+
+      cursor: default;
+
+    }
+
+
+    .mod-download.installed:hover {
+
+      background: #1b1b1b;
+
+      color: #777777;
+
+      border-color: #292929;
+
+    }
+
+
+
+  </style>
+
+</head>
+
+
+<body>
+
+
+
+  <!-- =====================================================
+       Topbar
+  ===================================================== -->
+
+  <div class="topbar">
+
+
+    <div class="brand">
+
+
+      <img
+        class="topbar-logo"
+        src="./files/logo.png"
+        alt="Logo"
+      >
+
+
+      <span class="brand-name">
+        IranAsseto
+      </span>
+
+
+      <span class="brand-version">
+        v1.0.0
+      </span>
+
+
+    </div>
+
+
+
+    <div class="window-controls">
+
+
+      <button
+        class="window-button close"
+        id="closeBtn"
+        type="button"
+      >
+
+
+        <img
+          src="./files/close.png"
+          alt="Close"
+        >
+
+
+      </button>
+
+
+    </div>
+
+
+  </div>
+
+
+
+  <!-- =====================================================
+       Sidebar
+  ===================================================== -->
+
+  <div class="sidebar">
+
+
+    <div class="sidebar-buttons">
+
+
+      <!-- صفحه اصلی -->
+
+      <button
+        class="sidebar-button"
+        id="homeButton"
+        type="button"
+      >
+
+        <i class="fa-solid fa-house"></i>
+
+        صفحه اصلی
+
+      </button>
+
+
+
+      <!-- شروع بازی -->
+
+      <button
+        class="sidebar-button"
+        id="downloadGameButton"
+        type="button"
+      >
+
+        <i class="fa-solid fa-download"></i>
+
+        شروع بازی
+
+      </button>
+
+
+
+      <!-- سرورها -->
+
+      <button
+        class="sidebar-button"
+        id="serversButton"
+        type="button"
+      >
+
+        <i class="fa-solid fa-wrench"></i>
+
+        لیست سرورها
+
+      </button>
+
+
+
+      <!-- مودها -->
+
+      <button
+        class="sidebar-button active"
+        id="mapsButton"
+        type="button"
+      >
+
+        <i class="fa-solid fa-map"></i>
+
+        لیست مودها
+
+      </button>
+
+
+
+      <!-- تنظیمات -->
+
+      <button
+        class="sidebar-button"
+        id="settingsButton"
+        type="button"
+      >
+
+        <i class="fa-solid fa-gear"></i>
+
+        تنظیمات
+
+      </button>
+
+
+    </div>
+
+
+
+    <!-- Sidebar Mask -->
+
+    <div class="sidebar-mask">
+
+      <img
+        src="./files/bgg.png"
+        alt="Mask"
+      >
+
+    </div>
+
+
+  </div>
+
+
+
+  <!-- =====================================================
+       Main Content
+  ===================================================== -->
+
+  <main class="main-content">
+
+
+    <!-- Header -->
+
+    <div class="page-header">
+
+      <div class="page-title">
+
+        لیست مودها
+
+      </div>
+
+
+      <div class="page-description">
+
+       از اینجا میتوانید مودهای استوکورسا رو دانلود کنید!
+
+      </div>
+
+    </div>
+
+
+
+    <!-- ===================================================
+         Mods
+    =================================================== -->
+
+    <div
+      class="recommended-mods"
+      id="modsContainer"
+    ></div>
+
+
+  </main>
+
+
+
+  <!-- =====================================================
+       JavaScript
+  ===================================================== -->
+
+  <script>
+
+
+
+    /* =====================================================
+       Mods Data
+    ===================================================== */
+
+    const mods = [
+
+      {
+
+        name:
+          "ماشین پژو پارس ELX",
+
+        subtitle:
+          "ماشین ایرانی | حجم: 2/3MB",
+
+        image:
+          "./files/mods/sodium.png"
+
+      },
+
+
+      {
+
+        name:
+          "ماشین پژو 405 ELX",
+
+        subtitle:
+          "ماشین ایرانی | حجم: 6/4MB",
+
+        image:
+          "./files/mods/optifine.png"
+
+      },
+
+
+      {
+
+        name:
+          "ماشین 206 اسپورت",
+
+        subtitle:
+          "ماشین ایرانی | حجم 6/9MB",
+
+        image:
+          "./files/mods/iris.png"
+
+      },
+
+
+      {
+
+        name:
+          "MiniMap",
+
+        subtitle:
+          "اضافه کردن نقشه کوچک به بازی",
+
+        image:
+          "./files/mods/minimap.png"
+
+      }
+
+
+    ];
+
+
+
+    /* =====================================================
+       Create Cards
+    ===================================================== */
+
+    const modsContainer =
+      document.getElementById(
+        "modsContainer"
+      );
+
+
+    mods.forEach(
+      (mod) => {
+
+
+        const card =
+          document.createElement(
+            "div"
+          );
+
+
+        card.className =
+          "mod-card";
+
+
+        card.innerHTML = `
+
+
+          <div class="mod-card-image">
+
+            <img
+              src="${mod.image}"
+              alt=""
+              draggable="false"
+            >
+
+          </div>
+
+
+
+          <div class="mod-card-content">
+
+
+            <h3 class="mod-card-title">
+
+              ${mod.name}
+
+            </h3>
+
+
+
+            <p class="mod-card-subtitle">
+
+              ${mod.subtitle}
+
+            </p>
+
+
+
+            <button
+              class="mod-download"
+              type="button"
+            >
+
+              <i
+                class="fa-solid fa-download"
+              ></i>
+
+              نصب مود
+
+            </button>
+
+
+          </div>
+
+
+        `;
+
+
+
+        /* ================================================
+           Download Button
+        ================================================= */
+
+
+        const downloadButton =
+          card.querySelector(
+            ".mod-download"
+          );
+
+
+        downloadButton.addEventListener(
+          "click",
+          (event) => {
+
+
+            event.stopPropagation();
+
+
+            if (
+              downloadButton.classList.contains(
+                "installed"
+              )
+            ) {
+
+              return;
+
+            }
+
+
+            downloadButton.innerHTML = `
+
+              <i
+                class="fa-solid fa-check"
+              ></i>
+
+              نصب شد
+
+            `;
+
+
+            downloadButton.classList.add(
+              "installed"
+            );
+
+
+          }
+        );
+
+
+
+        modsContainer.appendChild(
+          card
+        );
+
+
+      }
+    );
+
+
+
+    /* =====================================================
+       Sidebar Navigation
+    ===================================================== */
+
+
+    document
+      .getElementById("homeButton")
+      .addEventListener(
+        "click",
+        () => {
+
+          window.location.href =
+            "./index.html";
+
+        }
+      );
+
+
+
+    document
+      .getElementById("downloadGameButton")
+      .addEventListener(
+        "click",
+        () => {
+
+          window.location.href =
+            "./download.html";
+
+        }
+      );
+
+
+
+    document
+      .getElementById("mapsButton")
+      .addEventListener(
+        "click",
+        () => {
+
+          window.location.href =
+            "./load.html";
+
+        }
+      );
+
+
+
+    document
+      .getElementById("serversButton")
+      .addEventListener(
+        "click",
+        () => {
+
+          console.log(
+            "Servers page"
+          );
+
+        }
+      );
+
+
+
+    document
+      .getElementById("settingsButton")
+      .addEventListener(
+        "click",
+        () => {
+
+          console.log(
+            "Settings page"
+          );
+
+        }
+      );
+
+
+          document
+      .getElementById("settingsButton")
+      .addEventListener(
+        "click",
+        () => {
+
+          window.location.href =
+            "./setting.html";
+
+        }
+      );
+
+
+    /* =====================================================
+       Close Window
+    ===================================================== */
+
+
+    document
+      .getElementById("closeBtn")
+      .addEventListener(
+        "click",
+        () => {
+
+
+          if (
+            window.electronAPI &&
+            window.electronAPI.closeWindow
+          ) {
+
+
+            window.electronAPI.closeWindow();
+
+
+          }
+
+
+        }
+      );
+
+
+
+  </script>
+
+
+</body>
+</html>

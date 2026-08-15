@@ -1,0 +1,36 @@
+{
+  "name": "IranAsseto",
+  "version": "1.0.0",
+  "description": "IranAsseto Launcher",
+  "author": "IranAsseto",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "37.0.0",
+    "electron-builder": "^26.15.3"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.9"
+  },
+  "build": {
+    "appId": "ir.iranasseto.launcher",
+    "productName": "IranAsseto",
+    "win": {
+      "icon": "icon.ico",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "dachnima",
+      "repo": "iran-asseto",
+      "releaseType": "release"
+    }
+  }
+}

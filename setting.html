@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+  <meta charset="UTF-8">
+
+  <title>IranAsseto</title>
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  >
+
+  <style>
+
+    /* =====================================================
+       Fonts
+    ===================================================== */
+
+    @font-face {
+      font-family: "V1";
+      src: url("./fonts/Vazirmatn-Black.ttf") format("truetype");
+    }
+
+    @font-face {
+      font-family: "V2";
+      src: url("./fonts/Vazirmatn-Regular.ttf") format("truetype");
+    }
+
+    @font-face {
+      font-family: "V3";
+      src: url("./fonts/Vazirmatn-Light.ttf") format("truetype");
+    }
+
+    @font-face {
+      font-family: "V4";
+      src: url("./fonts/Vazirmatn-SemiBold.ttf") format("truetype");
+    }
+
+
+    /* =====================================================
+       Body
+    ===================================================== */
+
+    html,
+    body {
+
+      margin: 0;
+
+      width: 100%;
+      height: 100%;
+
+      overflow: hidden;
+
+      background: #080808;
+
+      font-family: "V2", sans-serif;
+
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+
+      -webkit-user-drag: none;
+
+    }
+
+
+    * {
+
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+
+      -webkit-user-drag: none;
+
+    }
+
+
+    img {
+
+      -webkit-user-drag: none;
+
+      user-drag: none;
+
+      pointer-events: none;
+
+    }
+
+
+    ::selection {
+
+      background: transparent;
+
+      color: inherit;
+
+    }
+
+
+    ::-moz-selection {
+
+      background: transparent;
+
+      color: inherit;
+
+    }
+
+
+    /* =====================================================
+       Background
+    ===================================================== */
+
+    body::before {
+
+      content: "";
+
+      position: fixed;
+
+      inset: 0;
+
+      background-image:
+        url("files/.png");
+
+      background-size: cover;
+
+      background-position: center;
+
+      background-repeat: no-repeat;
+
+      opacity: 0.8;
+
+      animation:
+        backgroundFade 4s ease-in-out infinite;
+
+      z-index: 0;
+
+      pointer-events: none;
+
+    }
+
+
+    @keyframes backgroundFade {
+
+      0% {
+        opacity: 0.20;
+      }
+
+      50% {
+        opacity: 0.8;
+      }
+
+      100% {
+        opacity: 0.20;
+      }
+
+    }
+
+
+    /* =====================================================
+       Topbar
+    ===================================================== */
+
+    .topbar {
+
+      position: fixed;
+
+      top: 0;
+      left: 0;
+      right: 0;
+
+      height: 35px;
+
+      background: #080808;
+
+      border-bottom:
+        1px solid
+        rgba(255, 255, 255, 0.171);
+
+      z-index: 10;
+
+      -webkit-app-region: drag;
+
+    }
+
+
+    /* =====================================================
+       Brand
+    ===================================================== */
+
+    .brand {
+
+      position: absolute;
+
+      top: 0;
+      left: 12px;
+
+      height: 35px;
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 8px;
+
+      -webkit-app-region: drag;
+
+    }
+
+
+    .topbar-logo {
+
+      width: 22px;
+      height: 22px;
+
+      object-fit: contain;
+
+      display: block;
+
+      pointer-events: none;
+
+    }
+
+
+    .brand-name {
+
+      font-family: "V2", sans-serif;
+
+      font-size: 11px;
+
+      color:
+        rgba(255, 255, 255, 0.85);
+
+      letter-spacing: -0.3px;
+
+      white-space: nowrap;
+
+      pointer-events: none;
+
+    }
+
+
+    .brand-version {
+
+      font-family: "V3", sans-serif;
+
+      font-size: 9px;
+
+      color:
+        rgba(255, 255, 255, 0.35);
+
+      letter-spacing: 0.2px;
+
+      white-space: nowrap;
+
+      pointer-events: none;
+
+      margin-left: -4px;
+
+      margin-top: 2px;
+
+    }
+
+
+    /* =====================================================
+       Window Controls
+    ===================================================== */
+
+    .window-controls {
+
+      position: absolute;
+
+      top: 0;
+      right: 3px;
+
+      height: 35px;
+
+      display: flex;
+
+      flex-direction: row;
+
+      gap: 0;
+
+      -webkit-app-region: no-drag;
+
+    }
+
+
+    .window-button {
+
+      width: 27px;
+      height: 35px;
+
+      padding: 0;
+      margin: 0;
+
+      border: none;
+      outline: none;
+
+      background: transparent;
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      cursor: pointer;
+
+      position: relative;
+
+      -webkit-app-region: no-drag;
+
+    }
+
+
+    .window-button::before {
+
+      content: "";
+
+      position: absolute;
+
+      width: 35px;
+      height: 35px;
+
+      background: transparent;
+
+      transition:
+        background 0.15s ease;
+
+      z-index: 0;
+
+    }
+
+
+    .window-button:hover::before {
+
+      background:
+        rgba(255, 255, 255, 0.10);
+
+    }
+
+
+    .window-button.close:hover::before {
+
+      background: #ff0000;
+
+    }
+
+
+    .window-button img {
+
+      position: relative;
+
+      width: 12px;
+      height: 12px;
+
+      object-fit: contain;
+
+      display: block;
+
+      z-index: 1;
+
+      pointer-events: none;
+
+    }
+
+
+    /* =====================================================
+       Sidebar
+    ===================================================== */
+
+    .sidebar {
+
+      position: fixed;
+
+      top: 0;
+      right: 0;
+
+      width: 150px;
+      height: 100vh;
+
+      background: #080808;
+
+      border-left:
+        1px solid
+        rgba(255, 255, 255, 0.10);
+
+      z-index: 5;
+
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: center;
+
+      padding-top: 65px;
+
+      box-sizing: border-box;
+
+    }
+
+
+    .sidebar-buttons {
+
+      width: 100%;
+
+      margin-top: -9px;
+
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: center;
+
+      gap: 8px;
+
+    }
+
+
+    .sidebar-button {
+
+      width: 130px;
+      height: 35px;
+
+      border-radius: 10px;
+
+      background: none;
+
+      border: none;
+
+      color: rgb(119, 119, 119);
+
+      font-family: "V4", sans-serif;
+
+      font-size: 12px;
+
+      cursor: pointer;
+
+      display: flex;
+
+      flex-direction: row-reverse;
+
+      align-items: center;
+
+      justify-content: flex-start;
+
+      gap: 10px;
+
+      padding: 0 14px;
+
+      box-sizing: border-box;
+
+      transition:
+        background 0.15s ease,
+        color 0.15s ease;
+
+    }
+
+
+    .sidebar-button i {
+
+      width: 18px;
+
+      font-size: 13px;
+
+      text-align: center;
+
+      flex-shrink: 0;
+
+    }
+
+
+    .sidebar-button:hover {
+
+      background:
+        rgba(255, 255, 255, 0.07);
+
+      color: #ffffff;
+
+    }
+
+
+    .sidebar-button.active {
+
+      background: #ffffff;
+
+      color: #000000;
+
+    }
+
+
+    .sidebar-button.active:hover {
+
+      background: #ffffff;
+
+      color: #000000;
+
+    }
+
+
+    /* =====================================================
+       Sidebar Mask
+    ===================================================== */
+
+    .sidebar-mask {
+
+      position: absolute;
+
+      bottom: 0;
+      left: 0;
+
+      width: 170px;
+      height: 150px;
+
+      overflow: hidden;
+
+      pointer-events: none;
+
+    }
+
+
+    .sidebar-mask img {
+
+      width: 100%;
+      height: 100%;
+
+      opacity: 0.2;
+
+      object-fit: cover;
+
+      display: block;
+
+    }
+
+
+    /* =====================================================
+       Main Content
+    ===================================================== */
+
+    .main-content {
+
+      position: fixed;
+
+      top: 35px;
+
+      left: 0;
+      right: 150px;
+      bottom: 0;
+
+      z-index: 2;
+
+      box-sizing: border-box;
+
+      overflow: hidden;
+
+    }
+
+
+    /* =====================================================
+       Page Header
+    ===================================================== */
+
+    .page-header {
+
+      position: absolute;
+
+      top: 60px;
+
+      left: 20px;
+      right: 20px;
+
+      direction: rtl;
+
+      text-align: right;
+
+      z-index: 3;
+
+    }
+
+
+    .page-title {
+
+      font-family: "V1", sans-serif;
+
+      font-size: 25px;
+
+      color: #ffffff;
+
+      margin-top: -20px;
+
+    }
+
+
+    .page-description {
+
+      font-family: "V3", sans-serif;
+
+      font-size: 12px;
+
+      color:
+        rgba(255, 255, 255, 0.40);
+
+    }
+
+
+    /* =====================================================
+       Settings Boxes
+    ===================================================== */
+
+    .settings-container {
+
+      position: absolute;
+
+      top: 50px;
+
+      left: 20px;
+      right: -3px;
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 12px;
+
+    }
+
+
+    .setting-box {
+
+      width: 100%;
+
+      min-height: 92px;
+
+      padding: 16px 18px;
+
+      box-sizing: border-box;
+
+      background:
+        rgba(10, 10, 10, 0.88);
+
+      border:
+        1px solid
+        rgba(255, 255, 255, 0.08);
+
+      border-radius: 12px;
+
+      direction: rtl;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+
+    }
+
+
+    .setting-box:hover {
+
+      border-color:
+        rgba(255, 255, 255, 0.13);
+
+    }
+
+
+    /* =====================================================
+       Setting Info
+    ===================================================== */
+
+    .setting-info {
+
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: flex-start;
+
+      text-align: right;
+
+      flex: 1;
+
+    }
+
+
+    .setting-title {
+
+      margin: 0;
+
+      color: #ffffff;
+
+      font-family:
+        "V4",
+        sans-serif;
+
+      font-size: 13px;
+
+      line-height: 1.7;
+
+    }
+
+
+    .setting-subtitle {
+
+      margin: 3px 0 0;
+
+      color:
+        rgba(255, 255, 255, 0.42);
+
+      font-family:
+        "V3",
+        sans-serif;
+
+      font-size: 10px;
+
+      line-height: 1.8;
+
+    }
+
+
+    /* =====================================================
+       Switch
+    ===================================================== */
+
+    .setting-switch {
+
+      position: relative;
+
+      width: 43px;
+      height: 23px;
+
+      flex-shrink: 0;
+
+      cursor: pointer;
+
+      margin-left: 2px;
+
+    }
+
+
+    .setting-switch input {
+
+      display: none;
+
+    }
+
+
+    .setting-slider {
+
+      position: absolute;
+
+      inset: 0;
+
+      background:
+        #252525;
+
+      border:
+        1px solid
+        rgba(255, 255, 255, 0.08);
+
+      border-radius: 20px;
+
+      transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+
+    }
+
+
+    .setting-slider::before {
+
+      content: "";
+
+      position: absolute;
+
+      width: 17px;
+      height: 17px;
+
+      left: 2px;
+      top: 2px;
+
+      background: #777777;
+
+      border-radius: 50%;
+
+      transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+
+    }
+
+
+    .setting-switch input:checked
+    + .setting-slider {
+
+      background: #ffffff;
+
+      border-color: #ffffff;
+
+    }
+
+
+    .setting-switch input:checked
+    + .setting-slider::before {
+
+      background: #080808;
+
+      transform:
+        translateX(20px);
+
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+
+  <!-- =====================================================
+       Topbar
+  ===================================================== -->
+
+  <div class="topbar">
+
+
+    <div class="brand">
+
+      <img
+        class="topbar-logo"
+        src="./files/logo.png"
+        alt="Logo"
+      >
+
+      <span class="brand-name">
+        IranAsseto
+      </span>
+
+      <span class="brand-version">
+        v1.0.0
+      </span>
+
+    </div>
+
+
+    <div class="window-controls">
+
+      <button
+        class="window-button close"
+        id="closeBtn"
+        type="button"
+      >
+
+        <img
+          src="./files/close.png"
+          alt="Close"
+        >
+
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       Sidebar
+  ===================================================== -->
+
+  <div class="sidebar">
+
+
+    <div class="sidebar-buttons">
+
+
+      <button
+        class="sidebar-button"
+        id="homeButton"
+        type="button"
+      >
+
+        <i class="fa-solid fa-house"></i>
+
+        صفحه اصلی
+
+      </button>
+
+
+      <button
+        class="sidebar-button"
+        id="downloadGameButton"
+        type="button"
+      >
+
+        <i class="fa-solid fa-download"></i>
+
+        شروع بازی
+
+      </button>
+
+
+      <button
+        class="sidebar-button"
+        id="serversButton"
+        type="button"
+      >
+
+        <i class="fa-solid fa-wrench"></i>
+
+        لیست سرورها
+
+      </button>
+
+
+      <button
+        class="sidebar-button"
+        id="mapsButton"
+        type="button"
+      >
+
+        <i class="fa-solid fa-map"></i>
+
+        لیست مودها
+
+      </button>
+
+
+      <button
+        class="sidebar-button active"
+        id="settingsButton"
+        type="button"
+      >
+
+        <i class="fa-solid fa-gear"></i>
+
+        تنظیمات
+
+      </button>
+
+
+    </div>
+
+
+    <div class="sidebar-mask">
+
+      <img
+        src="./files/bgg.png"
+        alt="Mask"
+      >
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       Main Content
+  ===================================================== -->
+
+  <main class="main-content">
+
+
+    <div class="page-header">
+
+
+      <div class="page-title">
+        تنظیمات لانچر
+      </div>
+
+
+      <div class="page-description">
+        از اینجا میتوانید تمام تنظیمات لانچر رو تنظیم کنید!
+      </div>
+
+
+      <!-- =================================================
+           Settings
+      ================================================= -->
+
+      <div class="settings-container">
+
+
+        <!-- =================================================
+             Startup
+        ================================================= -->
+
+        <div class="setting-box">
+
+
+          <div class="setting-info">
+
+            <div class="setting-title">
+
+              باز شدن برنامه هنگام روشن شدن سیستم
+
+            </div>
+
+
+            <div class="setting-subtitle">
+
+              با فعال کردن این گزینه، لانچر به صورت خودکار
+              هنگام روشن شدن ویندوز اجرا می‌شود.
+
+            </div>
+
+          </div>
+
+
+          <label class="setting-switch">
+
+            <input
+              type="checkbox"
+              id="startupToggle"
+            >
+
+            <span class="setting-slider"></span>
+
+          </label>
+
+
+        </div>
+
+
+        <!-- =================================================
+             Background
+        ================================================= -->
+
+        <div class="setting-box">
+
+
+          <div class="setting-info">
+
+            <div class="setting-title">
+
+              اجرای لانچر در پس‌زمینه
+
+            </div>
+
+
+            <div class="setting-subtitle">
+
+              با فعال کردن این گزینه هنگام بستن
+              لانچر به طور کامل بسته نمی‌شود و در پس‌زمینه میماند.
+
+            </div>
+
+          </div>
+
+
+          <label class="setting-switch">
+
+            <input
+              type="checkbox"
+              id="backgroundToggle"
+            >
+
+            <span class="setting-slider"></span>
+
+          </label>
+
+
+        </div>
+
+
+      </div>
+
+
+    </div>
+
+
+  </main>
+
+
+  <!-- =====================================================
+       JavaScript
+  ===================================================== -->
+
+  <script>
+
+
+    /* =====================================================
+       Disable Context Menu
+    ===================================================== */
+
+    document.addEventListener(
+      "contextmenu",
+      function (event) {
+
+        event.preventDefault();
+
+      }
+    );
+
+
+    /* =====================================================
+       Disable Drag
+    ===================================================== */
+
+    document.addEventListener(
+      "dragstart",
+      function (event) {
+
+        event.preventDefault();
+
+      }
+    );
+
+
+    /* =====================================================
+       Disable Select
+    ===================================================== */
+
+    document.addEventListener(
+      "selectstart",
+      function (event) {
+
+        event.preventDefault();
+
+      }
+    );
+
+
+    /* =====================================================
+       Disable Copy
+    ===================================================== */
+
+    document.addEventListener(
+      "copy",
+      function (event) {
+
+        event.preventDefault();
+
+      }
+    );
+
+
+    /* =====================================================
+       Disable Cut
+    ===================================================== */
+
+    document.addEventListener(
+      "cut",
+      function (event) {
+
+        event.preventDefault();
+
+      }
+    );
+
+
+    /* =====================================================
+       Disable Paste
+    ===================================================== */
+
+    document.addEventListener(
+      "paste",
+      function (event) {
+
+        event.preventDefault();
+
+      }
+    );
+
+
+    /* =====================================================
+       Sidebar Navigation
+    ===================================================== */
+
+    document
+      .getElementById("homeButton")
+      .addEventListener(
+        "click",
+        () => {
+
+          window.location.href =
+            "./index.html";
+
+        }
+      );
+
+
+    document
+      .getElementById("downloadGameButton")
+      .addEventListener(
+        "click",
+        () => {
+
+          window.location.href =
+            "./download.html";
+
+        }
+      );
+
+
+    document
+      .getElementById("mapsButton")
+      .addEventListener(
+        "click",
+        () => {
+
+          window.location.href =
+            "./load.html";
+
+        }
+      );
+
+
+    document
+      .getElementById("settingsButton")
+      .addEventListener(
+        "click",
+        () => {
+
+          window.location.href =
+            "./setting.html";
+
+        }
+      );
+
+
+    document
+      .getElementById("serversButton")
+      .addEventListener(
+        "click",
+        () => {
+
+          console.log(
+            "Servers page"
+          );
+
+        }
+      );
+
+
+    /* =====================================================
+       Close Window
+    ===================================================== */
+
+    document
+      .getElementById("closeBtn")
+      .addEventListener(
+        "click",
+        () => {
+
+          if (
+            window.electronAPI &&
+            window.electronAPI.closeWindow
+          ) {
+
+            window.electronAPI.closeWindow();
+
+          }
+
+        }
+      );
+
+
+    /* =====================================================
+       Startup Setting
+    ===================================================== */
+
+    const startupToggle =
+      document.getElementById(
+        "startupToggle"
+      );
+
+
+    if (
+      window.electronAPI &&
+      window.electronAPI.getStartup
+    ) {
+
+      window.electronAPI
+        .getStartup()
+        .then(
+          (enabled) => {
+
+            startupToggle.checked =
+              Boolean(enabled);
+
+          }
+        )
+        .catch(
+          (error) => {
+
+            console.error(
+              "Get startup error:",
+              error
+            );
+
+            startupToggle.checked =
+              false;
+
+          }
+        );
+
+    }
+
+
+    startupToggle.addEventListener(
+      "change",
+      async () => {
+
+        const enabled =
+          startupToggle.checked;
+
+
+        if (
+          !window.electronAPI ||
+          !window.electronAPI.setStartup
+        ) {
+
+          startupToggle.checked =
+            !enabled;
+
+          return;
+
+        }
+
+
+        try {
+
+          const result =
+            await window.electronAPI
+              .setStartup(enabled);
+
+
+          if (
+            result === false
+          ) {
+
+            startupToggle.checked =
+              !enabled;
+
+          }
+
+        }
+        catch (error) {
+
+          console.error(
+            "Set startup error:",
+            error
+          );
+
+          startupToggle.checked =
+            !enabled;
+
+        }
+
+      }
+    );
+
+
+    /* =====================================================
+       Background Setting
+    ===================================================== */
+
+    const backgroundToggle =
+      document.getElementById(
+        "backgroundToggle"
+      );
+
+
+    if (
+      window.electronAPI &&
+      window.electronAPI.getBackgroundMode
+    ) {
+
+      window.electronAPI
+        .getBackgroundMode()
+        .then(
+          (enabled) => {
+
+            backgroundToggle.checked =
+              Boolean(enabled);
+
+          }
+        )
+        .catch(
+          (error) => {
+
+            console.error(
+              "Get background mode error:",
+              error
+            );
+
+            backgroundToggle.checked =
+              false;
+
+          }
+        );
+
+    }
+
+
+    backgroundToggle.addEventListener(
+      "change",
+      async () => {
+
+        const enabled =
+          backgroundToggle.checked;
+
+
+        if (
+          !window.electronAPI ||
+          !window.electronAPI.setBackgroundMode
+        ) {
+
+          backgroundToggle.checked =
+            !enabled;
+
+          return;
+
+        }
+
+
+        try {
+
+          const result =
+            await window.electronAPI
+              .setBackgroundMode(enabled);
+
+
+          if (
+            result === false
+          ) {
+
+            backgroundToggle.checked =
+              !enabled;
+
+          }
+
+        }
+        catch (error) {
+
+          console.error(
+            "Set background mode error:",
+            error
+          );
+
+          backgroundToggle.checked =
+            !enabled;
+
+        }
+
+      }
+    );
+
+  </script>
+
+
+</body>
+</html>
